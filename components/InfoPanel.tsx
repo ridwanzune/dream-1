@@ -33,7 +33,7 @@ const FacilityCard: React.FC<{ facility: Facility }> = ({ facility }) => (
 const InfoPanel: React.FC<InfoPanelProps> = ({ buildingData, isVisible, onMouseEnter, onMouseLeave, onClose, onTransitionEnd }) => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const animationFrameRef = useRef<number | null>(null);
-    
+
     const floors = useMemo(() => {
         const grouped: { [floor: string]: Facility[] } = {};
         buildingData.facilities.forEach(facility => {
@@ -43,7 +43,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({ buildingData, isVisible, onMouseE
             }
             grouped[floor].push(facility);
         });
-        
+
         const sortOrder = ['2nd Floor', '1st Floor', 'Ground Floor', 'Facilities'];
         return Object.entries(grouped).sort(([a], [b]) => {
             const indexA = sortOrder.indexOf(a);
@@ -83,7 +83,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({ buildingData, isVisible, onMouseE
                 const animateScroll = (currentTime: number) => {
                     if (startTime === null) startTime = currentTime;
                     const elapsedTime = currentTime - startTime;
-                    
+
                     if (elapsedTime >= duration) {
                         scrollElement.scrollTop = totalScrollHeight;
                         stopScrolling();
@@ -150,7 +150,7 @@ const InfoPanel: React.FC<InfoPanelProps> = ({ buildingData, isVisible, onMouseE
                 <div ref={scrollContainerRef} className="overflow-y-auto p-4 flex-grow">
                     {floors.map(([floor, facilities]) => (
                         <div key={floor} className="mb-6">
-                             <h3 className="text-lg font-semibold text-gray-300 border-b-2 border-emerald-800/50 pb-2 mb-4 uppercase tracking-wider" style={{ fontFamily: 'Orbitron, sans-serif' }}>{floor}</h3>
+                            <h3 className="text-lg font-semibold text-gray-300 border-b-2 border-emerald-800/50 pb-2 mb-4 uppercase tracking-wider" style={{ fontFamily: 'Orbitron, sans-serif' }}>{floor}</h3>
                             {facilities.map(facility => (
                                 <FacilityCard key={facility.name} facility={facility} />
                             ))}

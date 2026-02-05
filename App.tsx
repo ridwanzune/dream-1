@@ -17,7 +17,9 @@ const App: React.FC = () => {
   const [showBackground, setShowBackground] = useState<boolean>(false);
   const appContainerRef = useRef<HTMLDivElement>(null);
 
-  // Info Panel State
+  // Interaction State
+  const [hoveredLayerName, setHoveredLayerName] = useState<string | null>(null);
+  const [selectedBuildingKey, setSelectedBuildingKey] = useState<string | null>(null);
   const [infoPanelData, setInfoPanelData] = useState<BuildingDetails | null>(null);
   const [isPanelVisible, setIsPanelVisible] = useState<boolean>(false);
   const panelTimeoutRef = useRef<number | undefined>(undefined);
@@ -86,12 +88,12 @@ const App: React.FC = () => {
 
   const unlockAudioContext = useCallback(() => {
     if (audioContextRef.current && audioContextRef.current.state === 'suspended') {
-      audioContextRef.current.resume().catch(e => {
+      audioContextRef.current.resume().catch(() => {
         console.log("Could not resume audio context automatically, waiting for user interaction.");
       });
     }
     if (backgroundMusicRef.current && backgroundMusicRef.current.paused) {
-      backgroundMusicRef.current.play().catch(e => {
+      backgroundMusicRef.current.play().catch(() => {
         console.log("Could not play background music automatically.");
       });
     }
@@ -240,13 +242,26 @@ const App: React.FC = () => {
   };
 
   // --- Info Panel Logic ---
+  const handleBuildingClick = useCallback((name: string) => {
+    setSelectedBuildingKey(name);
+    if (BUILDING_INFO[name]) {
+      setInfoPanelData(BUILDING_INFO[name]);
+      setIsPanelVisible(true);
+      clearTimeout(panelTimeoutRef.current);
+    } else {
+      setIsPanelVisible(false);
+      setInfoPanelData(null);
+    }
+  }, []);
+
   const handleBuildingEnter = useCallback((name: string) => {
+    setHoveredLayerName(name);
     if (BUILDING_INFO[name]) {
       clearTimeout(panelTimeoutRef.current);
       if (infoPanelData?.displayName !== BUILDING_INFO[name].displayName) {
         setInfoPanelData(BUILDING_INFO[name]);
       }
-      setIsPanelVisible(true);
+      // No longer showing panel strictly on hover to prioritize selection
     }
   }, [infoPanelData]);
 
@@ -255,13 +270,13 @@ const App: React.FC = () => {
   }, []);
 
   const handleBuildingLeave = useCallback(() => {
-    clearTimeout(panelTimeoutRef.current);
-    panelTimeoutRef.current = window.setTimeout(() => setIsPanelVisible(false), 300);
+    setHoveredLayerName(null);
   }, []);
 
   const handlePanelClose = useCallback(() => {
     clearTimeout(panelTimeoutRef.current);
     setIsPanelVisible(false);
+    setSelectedBuildingKey(null);
   }, []);
 
   const handlePanelTransitionEnd = useCallback(() => {
@@ -302,6 +317,7 @@ const App: React.FC = () => {
             if (name) handleBuildingEnter(name);
             else handleBuildingLeave();
           }}
+          onBuildingClick={handleBuildingClick}
         />
       )}
 
@@ -310,8 +326,11 @@ const App: React.FC = () => {
           <InteractiveMap
             layers={layers}
             playHoverSound={playHoverSound}
+            hoveredBuilding={hoveredLayerName}
+            selectedBuilding={selectedBuildingKey}
             onBuildingEnter={handleBuildingEnter}
             onBuildingLeave={handleBuildingLeave}
+            onBuildingClick={handleBuildingClick}
             showClouds={isAlternateView}
           />
         )}

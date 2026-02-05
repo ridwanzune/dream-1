@@ -3,9 +3,10 @@ import { BUILDING_INFO } from '../constants';
 
 interface BuildingIndexProps {
     onBuildingHover: (name: string | null) => void;
+    onBuildingClick: (name: string) => void;
 }
 
-const BuildingIndex: React.FC<BuildingIndexProps> = ({ onBuildingHover }) => {
+const BuildingIndex: React.FC<BuildingIndexProps> = ({ onBuildingHover, onBuildingClick }) => {
     const buildingEntries = Object.entries(BUILDING_INFO).map(([key, value]) => ({
         id: key,
         name: value.displayName
@@ -31,6 +32,7 @@ const BuildingIndex: React.FC<BuildingIndexProps> = ({ onBuildingHover }) => {
                                 key={entry.id}
                                 onMouseEnter={() => onBuildingHover(entry.id)}
                                 onMouseLeave={() => onBuildingHover(null)}
+                                onClick={() => onBuildingClick(entry.id)}
                                 className="index-item cursor-pointer"
                             >
                                 {entry.name}

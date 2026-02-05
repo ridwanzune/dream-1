@@ -152,29 +152,18 @@
     }
 }
 
-@keyframes wobble-up {
+@keyframes building-step-up {
     0% {
         transform: translateY(0) scale(1.1);
     }
 
-    25% {
-        transform: translateY(-8px) rotate(-1deg) scale(1.12);
-    }
-
-    50% {
-        transform: translateY(-12px) rotate(1deg) scale(1.15);
-    }
-
-    75% {
-        transform: translateY(-8px) rotate(-0.5deg) scale(1.12);
-    }
-
     100% {
-        transform: translateY(-5px) scale(1.1);
+        transform: translateY(-15px) scale(1.15);
     }
 }
 
-.building-wobble-hover {
-    animation: wobble-up 0.5s ease-in-out infinite alternate;
-    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.3));
+.building-active {
+    transform: translateY(-15px) scale(1.15);
+    filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease-out, filter 0.3s ease-out;
 }

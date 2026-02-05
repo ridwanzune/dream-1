@@ -9,6 +9,7 @@ interface MapLayerProps {
   isHovered: boolean;
   onEnter: (name: string) => void;
   onLeave: () => void;
+  onBuildingClick: (name: string) => void;
 }
 
 const Tooltip: React.FC<{ name: string }> = ({ name }) => (
@@ -30,7 +31,7 @@ const PermanentLabel: React.FC<{ name: string }> = ({ name }) => (
 );
 
 
-const MapLayer: React.FC<MapLayerProps> = ({ layer, isHovered, onEnter, onLeave }) => {
+const MapLayer: React.FC<MapLayerProps> = ({ layer, isHovered, onEnter, onLeave, onBuildingClick }) => {
   const isInteractive = !NON_INTERACTIVE_LAYER_NAMES.includes(layer.name);
 
   const displayName = useMemo(() => {
@@ -56,7 +57,7 @@ const MapLayer: React.FC<MapLayerProps> = ({ layer, isHovered, onEnter, onLeave 
     if (isInteractive) {
       // Stop the event from bubbling up to the map's pan/drag handlers
       e.stopPropagation();
-      onEnter(layer.name);
+      onBuildingClick(layer.name);
     }
   };
 
@@ -76,13 +77,13 @@ const MapLayer: React.FC<MapLayerProps> = ({ layer, isHovered, onEnter, onLeave 
       className="absolute"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      onMouseDown={handlePress}
+      onClick={handlePress} // Use onClick for gallery opening
       onTouchStart={handlePress}
     >
       <img
         src={layer.url}
         alt={layer.name}
-        className={`w-full h-full object-contain ${isInteractive ? 'cursor-pointer' : ''} ${isHovered ? 'building-wobble-hover' : 'transition-transform duration-200 ease-in-out scale-100'}`}
+        className={`w-full h-full object-contain ${isInteractive ? 'cursor-pointer' : ''} ${isHovered ? 'building-active' : 'transition-transform duration-200 ease-in-out scale-100'}`}
         style={{ transformOrigin: 'center bottom' }}
         draggable="false"
       />

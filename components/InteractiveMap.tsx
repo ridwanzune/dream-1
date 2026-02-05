@@ -9,8 +9,11 @@ import ZoomControls from './ZoomControls';
 interface InteractiveMapProps {
   layers: Layer[];
   playHoverSound: () => void;
+  hoveredBuilding: string | null;
+  selectedBuilding: string | null;
   onBuildingEnter: (name: string) => void;
   onBuildingLeave: () => void;
+  onBuildingClick: (name: string) => void;
   showClouds?: boolean;
 }
 
@@ -19,9 +22,8 @@ const MAX_SCALE = 5;
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
-const InteractiveMap: React.FC<InteractiveMapProps> = ({ layers, playHoverSound, onBuildingEnter, onBuildingLeave, showClouds }) => {
+const InteractiveMap: React.FC<InteractiveMapProps> = ({ layers, playHoverSound, hoveredBuilding, selectedBuilding, onBuildingEnter, onBuildingLeave, onBuildingClick, showClouds }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [hoveredLayerName, setHoveredLayerName] = useState<string | null>(null);
 
   const [scale, setScale] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -30,12 +32,13 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ layers, playHoverSound,
   const [pinchDist, setPinchDist] = useState(0);
 
   const handleHover = useCallback((name: string | null) => {
-    setHoveredLayerName(name);
     if (name) {
       playHoverSound();
       onBuildingEnter(name);
+    } else {
+      onBuildingLeave();
     }
-  }, [playHoverSound, onBuildingEnter]);
+  }, [playHoverSound, onBuildingEnter, onBuildingLeave]);
 
   const getClampedPosition = (pos: { x: number, y: number }, newScale: number) => {
     if (!containerRef.current) return pos;
@@ -215,7 +218,6 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ layers, playHoverSound,
 
   const handleMouseLeave = () => {
     setIsDragging(false);
-    setHoveredLayerName(null);
     onBuildingLeave();
   };
 
@@ -239,16 +241,16 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ layers, playHoverSound,
           transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
           transformOrigin: '0 0',
         }}
-        onMouseLeave={() => setHoveredLayerName(null)}
       >
         {showClouds && <Clouds />}
         {sortedLayers.map(layer => (
           <MapLayer
             key={layer.index}
             layer={layer}
-            isHovered={hoveredLayerName === layer.name}
+            isHovered={hoveredBuilding === layer.name || selectedBuilding === layer.name}
             onEnter={handleHover}
             onLeave={onBuildingLeave}
+            onBuildingClick={onBuildingClick}
           />
         ))}
       </div>
