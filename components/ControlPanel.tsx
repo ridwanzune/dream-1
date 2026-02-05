@@ -27,11 +27,11 @@ const Toggle: React.FC<{
           checked={isChecked}
           onChange={() => onToggle(layerName)}
         />
-        <div className={`block w-8 h-4 rounded-full transition-colors ${isChecked ? 'bg-emerald-500' : 'bg-gray-600'}`}></div>
-        <div className={`dot absolute left-0.5 top-0.5 bg-white w-3 h-3 rounded-full transition-transform ${isChecked ? 'transform translate-x-4' : ''}`}></div>
+        <div className={`block w-7 h-3.5 sm:w-8 sm:h-4 rounded-full transition-colors ${isChecked ? 'bg-emerald-500' : 'bg-gray-600'}`}></div>
+        <div className={`dot absolute left-0.5 top-0.5 bg-white w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-transform ${isChecked ? 'transform translate-x-3.5 sm:translate-x-4' : ''}`}></div>
       </div>
       <div
-        className="ml-1.5 text-white font-semibold text-xs"
+        className="ml-1.5 text-white font-semibold text-[11px] sm:text-xs"
         style={{ fontFamily: 'Orbitron, sans-serif' }}
       >
         {label}
@@ -42,8 +42,8 @@ const Toggle: React.FC<{
 
 const ControlPanel: React.FC<ControlPanelProps> = ({ hiddenLayers, onToggle, isAlternateView, onToggleView, showBackground, onToggleBackground }) => {
   return (
-    <div className="absolute bottom-0 left-0 right-0 py-1 bg-black/50 backdrop-blur-sm z-[1000]">
-      <div className="container mx-auto flex justify-center items-center gap-x-3 px-2 sm:gap-x-4">
+    <div className="absolute bottom-0 left-0 right-0 py-1.5 sm:py-1 bg-black/60 backdrop-blur-sm z-[1000]">
+      <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-2 px-4 sm:flex-nowrap sm:gap-x-4 sm:px-2">
         {Object.entries(TOGGLEABLE_LAYERS).map(([label, layerIdentifier]) => {
           let isChecked;
           if (label === 'Buildings') {

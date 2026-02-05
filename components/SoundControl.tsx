@@ -28,11 +28,11 @@ const SoundControl: React.FC<SoundControlProps> = ({ isMuted, onToggle }) => {
     <button
       onClick={onToggle}
       aria-label={isMuted ? 'Unmute sound' : 'Mute sound'}
-      className="fixed bottom-12 left-4 z-[2000] group"
+      className="fixed bottom-10 sm:bottom-12 left-2 sm:left-4 z-[2000] group"
     >
       {/* Premium Woody Container */}
       <div
-        className="relative flex items-center justify-center p-3.5 rounded-lg transition-all duration-300 transform group-hover:-translate-y-1 group-hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)]"
+        className="relative flex items-center justify-center p-2 sm:p-3.5 rounded-lg transition-all duration-300 transform group-hover:-translate-y-1 group-hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)]"
         style={{
           background: 'linear-gradient(145deg, #5c4033, #3d2b1f)',
           border: '2px solid #2d1e16',
@@ -46,19 +46,19 @@ const SoundControl: React.FC<SoundControlProps> = ({ isMuted, onToggle }) => {
         {/* Polished Edge Highlight */}
         <div className="absolute inset-px rounded-[6px] border border-white/10 pointer-events-none" />
 
-        {/* Icon with Gold/Ivory finish */}
+        {/* Icon with Gold/Ivory finish - resized for mobile */}
         <div
-          className="relative z-10 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(234,179,8,0.4)]"
+          className="relative z-10 transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(234,179,8,0.4)] scale-75 sm:scale-100"
           style={{ color: '#f3e5ab' }} // Ivory/Gold color
         >
           {isMuted ? <SoundOffIcon /> : <SoundOnIcon />}
         </div>
 
-        {/* Status Indicator (Amber Glow instead of Green for Woody feel) */}
+        {/* Status Indicator */}
         {!isMuted && (
-          <div className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+          <div className="absolute -top-1 -right-1 flex h-1.5 w-1.5 sm:h-2.5 sm:w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]"></span>
           </div>
         )}
       </div>

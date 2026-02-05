@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Resort Map</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Resort Map</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=EB+Garamond:wght@400;600;700&display=swap"
+    rel="stylesheet">
   <script type="importmap">
 {
   "imports": {
@@ -21,40 +24,54 @@
   }
 }
 </script>
-<style>
-  .map-logo {
-    position: absolute;
-    z-index: 10;
-    transition: all 0.3s ease-in-out;
-    /* Desktop styles */
-    top: 20px;
-    left: 20px;
-    width: 120px;
-    height: auto;
-  }
-
-  @keyframes float-across {
-    from {
-      transform: translateX(4500px);
+  <style>
+    html,
+    body,
+    #root {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
-    to {
-      transform: translateX(-1500px);
-    }
-  }
 
-  .cloud {
-    position: absolute;
-    animation-name: float-across;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    pointer-events: none;
-    will-change: transform;
-  }
-</style>
-<link rel="stylesheet" href="/index.css">
+    .map-logo {
+      position: absolute;
+      z-index: 10;
+      transition: all 0.3s ease-in-out;
+      /* Desktop styles */
+      top: 20px;
+      left: 20px;
+      width: 120px;
+      height: auto;
+    }
+
+    @keyframes float-across {
+      from {
+        transform: translateX(4500px);
+      }
+
+      to {
+        transform: translateX(-1500px);
+      }
+    }
+
+    .cloud {
+      position: absolute;
+      animation-name: float-across;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+  </style>
+  <link rel="stylesheet" href="/index.css">
+  <!-- To ensure it works well in IFrames, we allow cross-origin embedding if needed (handled by server headers usually) -->
 </head>
-  <body class="bg-[#177b61]">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+
+<body class="bg-[#177b61] overflow-hidden">
+  <div id="root" class="w-full h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
 </html>

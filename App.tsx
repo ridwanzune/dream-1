@@ -7,6 +7,7 @@ import InteractiveMap from './components/InteractiveMap';
 import ControlPanel from './components/ControlPanel';
 import SoundControl from './components/SoundControl';
 import InfoPanel from './components/InfoPanel';
+import BuildingIndex from './components/BuildingIndex';
 
 const App: React.FC = () => {
   const [assetsLoaded, setAssetsLoaded] = useState<boolean>(false);
@@ -272,7 +273,7 @@ const App: React.FC = () => {
   return (
     <div
       ref={appContainerRef}
-      className="w-screen h-screen overflow-hidden relative flex flex-col md:block"
+      className="w-full h-full overflow-hidden relative flex flex-col md:block"
       style={{
         backgroundImage: showBackground ? `url(${IMAGE_URLS['BG']})` : 'none',
         backgroundSize: 'cover',
@@ -294,6 +295,15 @@ const App: React.FC = () => {
       )}
 
       {!assetsLoaded && <LoadingScreen progress={loadingProgress} logoUrl={IMAGE_URLS['Logo']} />}
+
+      {assetsLoaded && (
+        <BuildingIndex
+          onBuildingHover={(name) => {
+            if (name) handleBuildingEnter(name);
+            else handleBuildingLeave();
+          }}
+        />
+      )}
 
       <div className={`w-full transition-opacity duration-300 ${assetsLoaded ? 'opacity-100' : 'opacity-0'} flex-grow h-0 md:h-full`}>
         {assetsLoaded && (
