@@ -21,11 +21,13 @@ const FacilityCard: React.FC<{ facility: Facility }> = ({ facility }) => (
     <div className="mb-6 last:mb-0">
         <h4 className="text-xl font-bold text-emerald-300 mb-2" style={{ fontFamily: 'Orbitron, sans-serif' }}>{facility.name}</h4>
         <div className="grid grid-cols-1 gap-2">
-            {facility.images.map((img, index) => (
-                <div key={index} className="bg-gray-800 rounded-lg overflow-hidden shadow-md">
-                    <img src={img} alt={`${facility.name} ${index + 1}`} className="w-full h-auto object-cover" loading="lazy" />
-                </div>
-            ))}
+            {facility.images
+                .filter(img => !img.includes('Kids_playground.png') && !img.includes('Prayer_room.png'))
+                .map((img, index) => (
+                    <div key={index} className="bg-gray-800 rounded-lg overflow-hidden shadow-md">
+                        <img src={img} alt={`${facility.name} ${index + 1}`} className="w-full h-auto object-cover" loading="lazy" />
+                    </div>
+                ))}
         </div>
     </div>
 );

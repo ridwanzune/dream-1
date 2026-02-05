@@ -258,10 +258,18 @@ const App: React.FC = () => {
     setHoveredLayerName(name);
     if (BUILDING_INFO[name]) {
       clearTimeout(panelTimeoutRef.current);
-      if (infoPanelData?.displayName !== BUILDING_INFO[name].displayName) {
-        setInfoPanelData(BUILDING_INFO[name]);
+
+      // Check if there are any valid images after filtering
+      const hasImages = BUILDING_INFO[name].facilities.some(f =>
+        f.images.some(img => !img.includes('Kids_playground.png') && !img.includes('Prayer_room.png'))
+      );
+
+      if (hasImages) {
+        if (infoPanelData?.displayName !== BUILDING_INFO[name].displayName) {
+          setInfoPanelData(BUILDING_INFO[name]);
+        }
+        setIsPanelVisible(true);
       }
-      // No longer showing panel strictly on hover to prioritize selection
     }
   }, [infoPanelData]);
 
@@ -271,7 +279,15 @@ const App: React.FC = () => {
 
   const handleBuildingLeave = useCallback(() => {
     setHoveredLayerName(null);
-  }, []);
+    clearTimeout(panelTimeoutRef.current);
+    // Auto-hide only if it's not the "selected" building (persisted via click)
+    // or just generally auto-hide to keep it clean - following user's hover request.
+    panelTimeoutRef.current = window.setTimeout(() => {
+      if (!selectedBuildingKey) {
+        setIsPanelVisible(false);
+      }
+    }, 500);
+  }, [selectedBuildingKey]);
 
   const handlePanelClose = useCallback(() => {
     clearTimeout(panelTimeoutRef.current);
